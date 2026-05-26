@@ -1,16 +1,6 @@
-import Navbar from "../components/layout/navbar";
-import Footer from "../components/layout/footer";
+import { redirect } from "next/navigation";
 
 export default function Home() {
-  return (
-    <main>
-      <Navbar />
-
-      <h1>Inicio</h1>
-
-      <p>Bienvenido a mi portafolio 🚀</p>
-
-      <Footer />
-    </main>
-  );
+  redirect("/home");
 }
+ 
