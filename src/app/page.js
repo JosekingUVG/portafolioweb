@@ -1,15 +1,16 @@
+import Navbar from "../components/layout/navbar";
+import Footer from "../components/layout/footer";
+
 export default function Home() {
   return (
     <main>
-      <h1>Hola Next.js 🚀</h1>
-      <p>Mi portafolio está funcionando.</p>
+      <Navbar />
 
-      <ul>
-        <li>/about</li>
-        <li>/projects</li>
-        <li>/contact</li>
-        <li>/playground</li>
-      </ul>
+      <h1>Inicio</h1>
+
+      <p>Bienvenido a mi portafolio 🚀</p>
+
+      <Footer />
     </main>
   );
 }
