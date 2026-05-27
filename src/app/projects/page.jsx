@@ -1,7 +1,5 @@
+import ProjectsPage from "../../components/projects/ProjectsPage";
+
 export default function Projects() {
-  return (
-    <main>
-      <h1>Proyectos</h1>
-    </main>
-  );
+  return <ProjectsPage />;
 }

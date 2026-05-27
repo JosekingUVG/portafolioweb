@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "../../styles/layout/navbar.module.css";
 
 const navItems = [
   { href: "/home", label: "Inicio" },
@@ -15,10 +14,10 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <nav className={styles.navbar}>
-      <ul className={styles.tabs}>
+    <nav className="navbar">
+      <ul className="tabs">
         {navItems.map((item) => (
-          <li key={item.href} className={pathname === item.href ? styles.active : ""}>
+          <li key={item.href} className={pathname === item.href ? "active" : ""}>
             <Link href={item.href}>{item.label}</Link>
           </li>
         ))}

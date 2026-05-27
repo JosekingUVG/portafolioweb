@@ -1,0 +1,141 @@
+.projectsPage {
+  min-height: 100vh;
+  padding: 28px 18px 46px;
+  background: radial-gradient(circle at top left, #e5f2de 0%, #cde5c9 42%, #aec7a3 100%);
+  color: #14230f;
+}
+
+.projectsContainer {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.projectsTitle {
+  text-align: center;
+  margin: 28px 0 42px;
+  font-size: 2rem;
+  letter-spacing: 0.08em;
+  color: #1f3c28;
+  font-weight: 800;
+}
+
+.projectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  margin-top: 32px;
+}
+
+.projectCard {
+  background: linear-gradient(180deg, #faf8f3 0%, #f5f0e6 100%);
+  border: 1px solid rgba(70,80,60,.15);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(8,15,8,.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  position: relative;
+  transform: rotate(-1deg);
+}
+
+.projectCard:hover {
+  transform: rotate(-1deg) translateY(-4px);
+  box-shadow: 0 16px 40px rgba(8,15,8,.18);
+}
+
+.projectImage {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #e0e0e0;
+  overflow: hidden;
+}
+
+.projectImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardPin {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b6b, #cc5555);
+  box-shadow: 0 3px 8px rgba(0,0,0,.3);
+}
+
+.projectInfo {
+  padding: 22px;
+}
+
+.projectInfo h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+  color: #1f3c28;
+  font-weight: 700;
+}
+
+.description {
+  margin: 0 0 14px 0;
+  color: #3b4e39;
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+.techTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.techTag {
+  background: #d9e4c7;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: .85rem;
+  color: #2f5035;
+  font-weight: 600;
+}
+
+.projectLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.linkButton {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #7fa37c;
+  border-radius: 6px;
+  text-align: center;
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+
+.linkGithub {
+  background: #2f5d50;
+  color: #fff;
+}
+
+.linkGithub:hover {
+  background: #1f3c28;
+  border-color: #1f3c28;
+}
+
+.linkDemo {
+  background: transparent;
+  color: #2f5d50;
+}
+
+.linkDemo:hover {
+  background: #2f5d50;
+  color: #fff;
+}

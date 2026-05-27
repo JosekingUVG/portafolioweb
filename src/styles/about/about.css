@@ -1,0 +1,133 @@
+.aboutPage {
+  min-height: 100vh;
+  padding: 28px 18px 46px;
+  background: radial-gradient(circle at top left, rgba(137,196,160,0.08), transparent 20%), linear-gradient(180deg, #f3f1ed 0%, #ebe5da 100%);
+  color: #14230f;
+}
+
+.paperContainer {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-top: 28px;
+}
+
+.paperSheet {
+  background: linear-gradient(180deg, #faf8f3 0%, #f5f0e6 100%);
+  border: 1px solid rgba(70,80,60,.15);
+  border-radius: 12px;
+  padding: 48px 42px;
+  box-shadow: 0 18px 45px rgba(8,15,8,.14), inset 0 1px 0 rgba(255,255,255,.8);
+  position: relative;
+  transform: rotate(-0.5deg);
+  background-image: 
+    linear-gradient(180deg, transparent 0%, transparent calc(100% - 2px), rgba(180,190,170,.08) calc(100% - 2px), rgba(180,190,170,.08) 100%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(180,190,170,.06) 28px,
+      rgba(180,190,170,.06) 30px
+    );
+}
+
+.paperHeader {
+  margin-bottom: 38px;
+  padding-bottom: 18px;
+}
+
+.paperHeader h1 {
+  margin: 0 0 12px 0;
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  color: #1f3c28;
+  font-weight: 800;
+}
+
+.headerLine {
+  height: 2px;
+  background: #4a5d4d;
+  width: 100%;
+}
+
+.stickerLabels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.stickerLabel {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: .85rem;
+  font-weight: 700;
+  transform: rotate(-2deg);
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
+
+.stickerLabel--blue {
+  background: #b8d9e8;
+  color: #1a4a6f;
+}
+
+.stickerLabel--green {
+  background: #c8dab8;
+  color: #2d5a2d;
+}
+
+.stickerLabel--yellow {
+  background: #f4e4c1;
+  color: #5d4a1a;
+}
+
+.stickerLabel--pink {
+  background: #e8c5d4;
+  color: #6f1a47;
+}
+
+.notesSections {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.noteSection {
+  padding: 16px;
+  border-left: 4px solid #7fa37c;
+  background: rgba(255,255,255,.5);
+  border-radius: 4px;
+}
+
+.noteSection h3 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+  color: #1f3c28;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  font-size: 1.2rem;
+}
+
+.noteSection p {
+  margin: 0;
+  color: #3b4e39;
+  line-height: 1.7;
+  font-size: .95rem;
+  white-space: pre-wrap;
+}
+
+.cornerClip {
+  position: absolute;
+  bottom: -12px;
+  right: 28px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ddd, #aaa);
+  box-shadow: 0 2px 6px rgba(0,0,0,.2);
+}

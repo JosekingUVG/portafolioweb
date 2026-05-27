@@ -4,7 +4,7 @@
   padding: 0 18px;
 }
 
-.tabs {
+.navbar .tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -13,7 +13,7 @@
   margin: 0;
 }
 
-.tabs li {
+.navbar .tabs li {
   background: linear-gradient(180deg, #3d6b4f 0%, #2d503d 100%);
   border: 1px solid #234330;
   border-radius: 14px 14px 0 0;
@@ -23,12 +23,12 @@
   transition: transform .18s ease, background .2s ease;
 }
 
-.tabs li:hover {
+.navbar .tabs li:hover {
   transform: translateY(0);
   background: linear-gradient(180deg, #4f8c61 0%, #3f7b52 100%);
 }
 
-.tabs li a {
+.navbar .tabs li a {
   color: #eef6ea;
   text-decoration: none;
   font-weight: 700;
@@ -36,13 +36,12 @@
   letter-spacing: .01em;
 }
 
-.active {
+.navbar .tabs li.active {
   background: linear-gradient(180deg, #edf6e5 0%, #d9e5cf 100%);
-  color: #1f3c2c;
   box-shadow: 0 8px 18px rgba(15,31,15,.22);
   transform: translateY(-2px);
 }
 
-.active a {
+.navbar .tabs li.active a {
   color: #1f3c2c;
 }

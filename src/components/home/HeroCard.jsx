@@ -5,7 +5,7 @@ export default function HeroCard() {
     <div className="profileCard">
       <div className="photoFrame">
         <Image
-          src="/images/profile.jpg"
+          src="/images/profile.jpeg"
           alt="Foto de perfil"
           fill
           sizes="(max-width: 480px) 100vw, 320px"
@@ -14,9 +14,9 @@ export default function HeroCard() {
       </div>
 
       <div className="profileText">
-        <span className="badge">Expediente técnico</span>
-        <h1>Jose Rivera</h1>
-        <p>Desarrollador web & estudiante técnico</p>
+        <span className="badge">Portafolio Web de proyectos e información personal</span>
+        <h1>José Rivera</h1>
+        <p>Desarrollador web & estudiante UVG</p>
       </div>
     </div>
   );

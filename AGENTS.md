@@ -1,123 +1,90 @@
-Sí. Y de hecho este es el mejor momento para definirla, antes de empezar a meter mucho código.
+# Portafolio Web - Arquitectura de Carpeta Física
 
-Voy a proponerte una arquitectura pensada específicamente para:
+Arquitectura pensada específicamente para:
 
 * Next.js App Router
 * React limpio
-* CSS puro
-* diseño tipo “folder/portafolio físico”
-* escalable para el laboratorio completo
+* CSS puro global (sin modules)
+* Diseño tipo "folder/portafolio físico"
+* Escalable para el laboratorio completo
 
 ---
 
-# Arquitectura completa recomendada
+# Estructura de carpetas
 
 ```text id="1v8x7z"
 PORTAFOLIOWEB/
 │
 ├── public/
-│   │
 │   ├── images/
-│   │   ├── profile/
-│   │   │    └── profile.png
-│   │   │
-│   │   ├── icons/
-│   │   │    ├── github.svg
-│   │   │    ├── linkedin.svg
-│   │   │    └── folder.svg
-│   │   │
-│   │   ├── backgrounds/
-│   │   │    └── folder-texture.png
-│   │   │
+│   │   ├── profile.jpg
 │   │   └── projects/
-│   │        ├── project1.png
-│   │        ├── project2.png
-│   │        └── project3.png
-│   │
+│   │       ├── placeholder.png
+│   │       ├── project1.png
+│   │       └── project2.png
 │   └── favicon.ico
-│
 │
 ├── src/
 │   │
 │   ├── app/
-│   │   │
-│   │   ├── layout.jsx
-│   │   ├── page.jsx
-│   │   │
+│   │   ├── layout.js
+│   │   ├── page.js              # router principal, redirige a /home
+│   │   ├── home/
+│   │   │    └── page.jsx
 │   │   ├── about/
 │   │   │    └── page.jsx
-│   │   │
 │   │   ├── projects/
 │   │   │    └── page.jsx
-│   │   │
 │   │   ├── contact/
 │   │   │    └── page.jsx
-│   │   │
 │   │   └── playground/
 │   │        └── page.jsx
 │   │
-│   │
 │   ├── components/
-│   │   │
 │   │   ├── layout/
-│   │   │    ├── Navbar.jsx
-│   │   │    ├── Footer.jsx
-│   │   │    └── FolderTabs.jsx
-│   │   │
+│   │   │   ├── navbar.jsx
+│   │   │   └── footer.jsx
 │   │   ├── home/
-│   │   │    ├── HeroCard.jsx
-│   │   │    ├── ProfileSticker.jsx
-│   │   │    ├── TechBadge.jsx
-│   │   │    ├── SocialLinks.jsx
-│   │   │    └── FolderButton.jsx
-│   │   │
+│   │   │   ├── HomePage.jsx
+│   │   │   ├── HeroCard.jsx
+│   │   │   ├── sticker.jsx
+│   │   │   └── badge.jsx
 │   │   ├── about/
-│   │   │    ├── AboutCard.jsx
-│   │   │    └── Interests.jsx
-│   │   │
+│   │   │   ├── AboutPage.jsx
+│   │   │   ├── PaperSheet.jsx
+│   │   │   ├── NoteSection.jsx
+│   │   │   └── StickerLabel.jsx
 │   │   ├── projects/
-│   │   │    ├── ProjectCard.jsx
-│   │   │    ├── ProjectGrid.jsx
-│   │   │    └── TechStack.jsx
-│   │   │
+│   │   │   ├── ProjectsPage.jsx
+│   │   │   ├── ProjectCard.jsx
+│   │   │   └── ProjectGrid.jsx
 │   │   └── contact/
-│   │        ├── ContactForm.jsx
-│   │        └── ContactSticker.jsx
-│   │
+│   │       ├── ContactPage.jsx
+│   │       ├── ContactForm.jsx
+│   │       └── ContactStamp.jsx
 │   │
 │   ├── styles/
-│   │   │
 │   │   ├── globals.css
-│   │   │
 │   │   ├── layout/
-│   │   │    ├── navbar.module.css
-│   │   │    ├── footer.module.css
-│   │   │    └── tabs.css
-│   │   │
+│   │   │   ├── navbar.css
+│   │   │   └── footer.css
 │   │   ├── home/
-│   │   │    └── home.module.css
-│   │   │
+│   │   │   └── home.css
 │   │   ├── about/
-│   │   │    └── about.css
-│   │   │
+│   │   │   └── about.css
 │   │   ├── projects/
-│   │   │    ├── projects.css
-│   │   │    └── cards.css
-│   │   │
+│   │   │   └── projects.css
 │   │   └── contact/
-│   │        └── contact.css
-│   │
+│   │       └── contact.css
 │   │
 │   ├── data/
 │   │   ├── projects.js
 │   │   ├── technologies.js
 │   │   └── profile.js
 │   │
-│   │
 │   └── utils/
 │       ├── constants.js
 │       └── helpers.js
-│
 │
 ├── .gitignore
 ├── jsconfig.json
@@ -132,121 +99,279 @@ PORTAFOLIOWEB/
 
 ## `app/`
 
-SOLO rutas.
+**SOLO rutas y redirecciones.**
 
-Nada de meter componentes enormes aquí.
+Nada de meter componentes enormes aquí. Solo llaman al componente correspondiente.
+
+```jsx
+// src/app/page.js
+import { redirect } from "next/navigation";
+export default function Home() {
+  redirect("/home");
+}
+
+// src/app/home/page.jsx
+import HomePage from "../../components/home/HomePage";
+export default function Home() {
+  return <HomePage />;
+}
+```
 
 ---
 
-# `components/`
+## `components/`
 
 Separados por contexto:
 
-* home
-* projects
-* about
-* layout
+* `layout/` → Navbar, Footer (reutilizables)
+* `home/` → HomePageComponentes específicos
+* `about/` → About componentes
+* `projects/` → Projects componentes
+* `contact/` → Contact componentes
 
-Eso hace el proyecto MUCHO más mantenible.
+Esto hace el proyecto **MUCHO más mantenible**.
 
 ---
 
-# `styles/`
+## `styles/`
 
-Separados igual que componentes.
+**CSS normal, sin modules.**
 
-NO:
+Cada sección importa su CSS en `src/app/layout.js`.
 
-```text id="44zpr5"
-styles.css
+Separados igual que componentes:
+
+* `layout/navbar.css`
+* `home/home.css`
+* `about/about.css`
+* `projects/projects.css`
+* `contact/contact.css`
+
+NO usamos archivos `.module.css` porque causaría conflictos con selectores puros.
+
+---
+
+## `data/`
+
+Datos estáticos y dinámicos:
+
+```js
+// src/data/projects.js
+export const projects = [
+  {
+    id: 1,
+    title: "Proyecto X",
+    description: "...",
+    technologies: ["React", "Node"],
+    image: "/images/projects/project1.png",
+    github: "...",
+    demo: "..."
+  }
+];
 ```
 
-gigante de 3000 líneas.
-
 ---
 
-# `data/`
+# Diseño Visual - Metáfora de Carpeta
 
-Esto es MUY importante.
+## HOME - Portada de la carpeta
 
-Aquí puedes guardar:
-
-```js id="s2a4qo"
-export const projects = [...]
+```
+┌─────────────────────────┐
+│   [Foto] Jose Rivera    │
+│   Expediente técnico    │
+│   Desarrollador web     │
+├─────────────────────────┤
+│ [Sticker] Sobre mí      │
+│ [Sticker] Tecnologías   │
+│ [Sticker] Links         │
+└─────────────────────────┘
 ```
 
-y luego renderizar dinámicamente.
-
-MUY React-style.
+**Características:**
+- Fondo verde oscuro (carpeta)
+- Pestañas físicas arriba
+- Foto tipo credencial
+- Stickers pegados
+- Sombras suaves
 
 ---
 
-# Tu Home idealmente sería
+## ABOUT - Hoja de presentación personal
 
-```jsx id="v5i9g2"
-<Navbar />
-
-<HomePage />
-
-<Footer />
+```
+┌──────────────────────────────┐
+│ SOBRE MÍ                     │
+│──────────────────────────────│
+│ ┌─────────────┐              │
+│ │  Frontend   │ [Sticker]    │
+│ │  AI         │              │
+│ │  React      │              │
+│ └─────────────┘              │
+│                              │
+│ 📌 Soy estudiante de...      │
+│                              │
+│ 📌 Intereses:                │
+│    • Desarrollo web          │
+│    • Machine Learning        │
+│                              │
+│ 📌 Aprendiendo:              │
+│    • TypeScript              │
+│    • Databases               │
+│                              │
+│ [Clip]                       │
+└──────────────────────────────┘
 ```
 
----
-
-# Diseño visual recomendado
-
-## Fondo
-
-* verde carpeta
-* gradientes suaves
-* textura diagonal leve
-* sombras interiores
+**Características:**
+- Fondo crema/blanco
+- Líneas horizontales suaves (papel rayado)
+- Stickers laterales (Frontend, Backend, AI)
+- Pequeños íconos (📌)
+- Esquina doblada
+- Clip/grapa decorativo
+- Rotación leve
 
 ---
 
-# Navbar
+## PROJECTS - Galería de expedientes
 
-Tabs físicas:
+```
+┌──────────────┐ ┌──────────────┐
+│ [ IMAGE ]    │ │ [ IMAGE ]    │
+│ Proyecto X   │ │ Proyecto Y   │
+│ React • Node │ │ Next • API   │
+│ Desc...      │ │ Desc...      │
+│ [🔗] [📱]    │ │ [🔗] [📱]    │
+└──────────────┘ └──────────────┘
 
-* sobresalen arriba
-* activa cambia color
-* bordes redondeados
+┌──────────────┐ ┌──────────────┐
+│ [ IMAGE ]    │ │ [ IMAGE ]    │
+│ Proyecto Z   │ │ Proyecto W   │
+│ Vue • Tauri  │ │ Python       │
+│ Desc...      │ │ Desc...      │
+│ [🔗] [📱]    │ │ [🔗] [📱]    │
+└──────────────┘ └──────────────┘
+```
+
+**Características:**
+- Fondo verde (interior de carpeta)
+- Grid tipo 2x2
+- Documentos individuales
+- Pin/grapa arriba
+- Foto como "impresa"
+- Links como sellos
+- Sombra suave
 
 ---
 
-# Cards
+## CONTACT - Formulario administrativo
 
-Como:
+```
+┌────────────────────────────────┐
+│ FORMULARIO DE CONTACTO         │
+├────────────────────────────────┤
+│                                │
+│ Nombre: ____________________    │
+│                                │
+│ Correo: ____________________    │
+│                                │
+│ Asunto: ____________________    │
+│                                │
+│ Mensaje:                       │
+│ ______________________________  │
+│ ______________________________  │
+│ ______________________________  │
+│                                │
+│ [ENVIAR] [CANCELAR]           │
+│                                │
+│             [OPEN FOR WORK]     │
+│             (en rojo/verde)     │
+│                                │
+├────────────────────────────────┤
+│ GitHub    LinkedIn   Email     │
+│ (como sellos)                  │
+└────────────────────────────────┘
+```
 
-* hojas pegadas
-* etiquetas adhesivas
-* documentos archivados
+**Características:**
+- Fondo crema/blanco
+- Líneas tipo máquina de escribir
+- Campos delimitados
+- Sello "OPEN FOR WORK"
+- Links como stickers
+- Bordes redondeados mínimos
 
 ---
 
-# Colores
+# Paleta de Colores
 
-Te recomiendo:
-
-```text id="x7fz2x"
-Verde oscuro   → #2F5D50
-Verde medio    → #4C7A5A
-Verde claro    → #7FA37C
-Crema papel    → #F3E9D2
-Negro suave    → #1E1E1E
+```
+Verde oscuro    → #2F5D50
+Verde medio     → #4C7A5A
+Verde claro     → #7FA37C
+Crema papel     → #F3E9D2
+Blanco puro     → #FFFFFF
+Negro suave     → #1E1E1E
+Gris texto      → #4A4A4A
 ```
 
 ---
 
 # Tipografía
 
-Muy importante para el estilo.
+**Familias:**
+- Inter (cuerpo)
+- Poppins (títulos)
+- Monospace (código, formularios)
 
-Te recomendaría:
+**NO** fuentes gamer/futuristas.
 
-* Inter
-* Poppins
-* IBM Plex Sans
+---
+
+# Animaciones permitidas
+
+Muy sutiles:
+
+- Hover pequeño (levantar 2-4px)
+- Tab activa (cambiar color)
+- Papel deslizándose
+- Stickers rotando ligeramente
+
+**Evitar:**
+- Neon
+- Glassmorphism
+- Gradients exagerados
+- Demasiadas transiciones
+
+---
+
+# Lo que SÍ deberías hacer
+
+✅ Sombras suaves
+✅ Textura papel
+✅ Bordes redondeados mínimos
+✅ Colores apagados
+✅ Verde oficina
+✅ Crema papel
+✅ Stickers y etiquetas
+✅ Tabs físicas
+✅ Rotaciones leves
+✅ Capas superpuestas
+
+---
+
+# Lo que NO deberías hacer
+
+❌ Glassmorphism
+❌ Neon
+❌ Gradients exagerados
+❌ Diseño gamer
+❌ Demasiado moderno
+❌ Demasiadas animaciones
+
+Porque **rompería la metáfora física**.
+
 
 NO fuentes gamer/futuristas.
 

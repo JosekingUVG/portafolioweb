@@ -15,8 +15,7 @@ export default function HomePage() {
 
           <div className="stickerGrid">
             <Sticker title="Sobre mí">
-              Construyo portafolios con estructura de carpeta física y formato de
-              expediente profesional.
+              Estudiante de Ingeniería en Sistemas de Información en la UVG, apasionado por el desarrollo web y la tecnología. Me encanta crear soluciones innovadoras y aprender nuevas tecnologías.
             </Sticker>
 
             <Sticker title="Tecnologías">
@@ -24,11 +23,14 @@ export default function HomePage() {
                 <TechBadge label="React" />
                 <TechBadge label="Next.js" />
                 <TechBadge label="HTML & CSS" />
+                <TechBadge label="Java & Kotlin" />
+                <TechBadge label="SQL & PostgreSQL" />
+                <TechBadge label="Git" />
               </ul>
             </Sticker>
 
             <Sticker title="Links">
-              <p>GitHub · LinkedIn · Contacto</p>
+              <p><a href="https://github.com/josekingUVG/">GitHub</a> · <a href="https://www.linkedin.com/in/jlriverab/">LinkedIn</a> · <a href="mailto:joseleonelriv@gmail.com">Contacto</a></p>
             </Sticker>
           </div>
         </div>

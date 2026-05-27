@@ -1,7 +1,5 @@
+import ContactPage from "../../components/contact/ContactPage";
+
 export default function Contact() {
-  return (
-    <main>
-      <h1>Contacto</h1>
-    </main>
-  );
+  return <ContactPage />;
 }

@@ -1,0 +1,186 @@
+.contactPage {
+  min-height: 100vh;
+  padding: 28px 18px 46px;
+  background: linear-gradient(180deg, #f3f1ed 0%, #ebe5da 100%);
+  color: #14230f;
+}
+
+.contactContainer {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .contactContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formWrapper {
+  background: linear-gradient(180deg, #faf8f3 0%, #f5f0e6 100%);
+  border: 1px solid rgba(70,80,60,.15);
+  border-radius: 12px;
+  padding: 42px;
+  box-shadow: 0 18px 45px rgba(8,15,8,.14);
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 28px,
+      rgba(180,190,170,.08) 28px,
+      rgba(180,190,170,.08) 30px
+    );
+}
+
+.formTitle {
+  margin: 0 0 32px 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.1em;
+  color: #1f3c28;
+  font-weight: 800;
+  border-bottom: 2px solid #4a5d4d;
+  padding-bottom: 14px;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formField label {
+  font-size: .9rem;
+  font-weight: 700;
+  color: #1f3c28;
+  letter-spacing: 0.02em;
+}
+
+.formField input,
+.formField textarea {
+  border: none;
+  border-bottom: 1px solid #8a9a82;
+  background: transparent;
+  padding: 8px 4px;
+  font-family: "Courier New", monospace;
+  font-size: .95rem;
+  color: #1f3c28;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.formField input:focus,
+.formField textarea:focus {
+  border-bottom-color: #2f5d50;
+}
+
+.formField textarea {
+  resize: vertical;
+  padding: 8px 4px;
+}
+
+.formActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.submitButton,
+.resetButton {
+  flex: 1;
+  padding: 12px 18px;
+  border: 1px solid #2f5d50;
+  border-radius: 4px;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submitButton {
+  background: #2f5d50;
+  color: #fff;
+}
+
+.submitButton:hover {
+  background: #1f3c28;
+}
+
+.resetButton {
+  background: transparent;
+  color: #2f5d50;
+}
+
+.resetButton:hover {
+  background: #2f5d50;
+  color: #fff;
+}
+
+.contactSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-items: center;
+}
+
+.contactStamp {
+  padding: 20px 18px;
+  border: 3px solid #2f5d50;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: 800;
+  font-size: .9rem;
+  letter-spacing: 0.08em;
+  transform: rotate(-3deg);
+  box-shadow: 0 6px 16px rgba(8,15,8,.18);
+}
+
+.contactStamp--openforwork {
+  background: #ff6b6b;
+  color: #fff;
+  border-color: #cc5555;
+}
+
+.socialLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  align-items: center;
+}
+
+.socialLabel {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  color: #1f3c28;
+}
+
+.socialSticker {
+  display: inline-block;
+  padding: 10px 16px;
+  background: #d9e4c7;
+  border: 1px solid #7fa37c;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #2f5035;
+  font-size: .85rem;
+  font-weight: 600;
+  transition: all 0.18s ease;
+  transform: rotate(-2deg);
+}
+
+.socialSticker:hover {
+  transform: rotate(-2deg) translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,.1);
+}
